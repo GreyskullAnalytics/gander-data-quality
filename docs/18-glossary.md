@@ -14,7 +14,7 @@
 
 **Dimension.** The kind of quality an issue affects: Accuracy, Completeness, Consistency, Timeliness, Uniqueness or Validity.
 
-**Dive.** A MotherDuck dashboard. Gander's is not built yet.
+**Dive.** A MotherDuck dashboard. Gander's is described in [The Dive](19-dive.md).
 
 **Flight.** A Python job that runs on MotherDuck.
 
