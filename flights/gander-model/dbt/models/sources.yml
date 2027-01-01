@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: core
+    schema: core
+    description: Gander's working state, written by the other flights.
+    tables:
+      - name: profile_runs
+      - name: profile_results
+      - name: profile_anomaly_results
+      - name: test_runs
+      - name: test_suites
+      - name: test_definitions
+      - name: test_results
+      - name: table_groups
+      - name: dq_issue_prevalence
+      - name: critical_data_elements
+      - name: dismissed_issues
+      - name: table_tags
+  - name: meta
+    schema: meta
+    description: Test and anomaly type definitions, loaded by gander-metadata-loader.
+    tables:
+      - name: anomaly_types
+      - name: test_types

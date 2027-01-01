@@ -1,0 +1,12 @@
+# The flight runs the "md" target. "local" is for tests against a DuckDB file.
+gander:
+  target: md
+  outputs:
+    md:
+      type: duckdb
+      path: "md:{{ env_var('GANDER_DB', 'gander') }}"
+      threads: 1
+    local:
+      type: duckdb
+      path: "{{ env_var('GANDER_LOCAL_DB', 'local.duckdb') }}"
+      threads: 1

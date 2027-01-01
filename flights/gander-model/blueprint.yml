@@ -1,0 +1,20 @@
+schemaVersion: 1
+name: gander-model
+title: Gander dimensional model
+description: Builds the dim, fact and report schemas (the reporting star schema) from Gander's working state, with dbt.
+
+resources:
+  flights:
+    engine:
+      name: gander-model
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 1800
+      config:
+        GANDER_DB: "gander"
+        THREADS: "1"
+        FULL_REFRESH: "false"
+      targets:
+        preview:
+          name: "gander-model:${target.branch} (Preview)"
+          scheduleCron: ""

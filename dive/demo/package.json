@@ -1,0 +1,16 @@
+{
+  "name": "gander-dive-demo",
+  "private": true,
+  "description": "Runs the Gander Dive in a local browser against made-up data, for screenshots",
+  "scripts": {
+    "build": "node build.mjs",
+    "shoot": "node shoot.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  }
+}

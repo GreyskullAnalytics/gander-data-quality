@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -30 418 170" width="418" height="170" role="img" aria-label="Gander: giz a gander at your data">
+  <defs>
+    <!-- merges the outline into one smooth block, like a sticker. The region is set in user units so the blur never clips the outline -->
+    <filter id="blob" filterUnits="userSpaceOnUse" x="-16" y="-30" width="418" height="170" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.5"/>
+      <feColorMatrix values="0 0 0 0 0.659  0 0 0 0 0.608  0 0 0 0 0.969  0 0 0 24 -9"/>
+    </filter>
+  </defs>
+  <g filter="url(#blob)" fill="#a89bf7" stroke="#a89bf7" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="33"><path d="M104 50 A21 21 0 1 1 146 50 A21 21 0 1 1 104 50 Z"/><path d="M146 29 L146 71"/><path d="M167 29 L167 71"/><path d="M167 50 C167 20 209 20 209 50 L209 71"/><path d="M228 50 A21 21 0 1 1 270 50 A21 21 0 1 1 228 50 Z"/><path d="M270 -4 L270 71"/><path d="M291 50 H333 A21 21 0 1 0 322.5 68.2"/><path d="M354 29 L354 71"/><path d="M354 54 C354 38 362 29 379 29"/></g>
+    <path d="M80 50 L80 86 C80 104 68 112 50 112 C40 112 32 109 26 103" fill="none" stroke-width="38"/>
+    <circle cx="62" cy="50" r="37" stroke="none"/>
+    <path d="M40 38 L8 49 Q5 51 8 53 L40 62 Z" stroke-width="18"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M104 50 A21 21 0 1 1 146 50 A21 21 0 1 1 104 50 Z"/><path d="M146 29 L146 71"/><path d="M167 29 L167 71"/><path d="M167 50 C167 20 209 20 209 50 L209 71"/><path d="M228 50 A21 21 0 1 1 270 50 A21 21 0 1 1 228 50 Z"/><path d="M270 -4 L270 71"/><path d="M291 50 H333 A21 21 0 1 0 322.5 68.2"/><path d="M354 29 L354 71"/><path d="M354 54 C354 38 362 29 379 29"/></g>
+  <g fill="#a89bf7">
+    <circle cx="125" cy="50" r="13"/>
+    <circle cx="249" cy="50" r="13"/>
+    <path d="M176 80 L176 50 C176 41 183 36.5 188 36.5 C193 36.5 200 41 200 50 L200 80 Z"/>
+    <path d="M301 42.5 A13.5 13.5 0 0 1 323 42.5 Z"/>
+  </g>
+  <g>
+    <path d="M80 50 L80 86 C80 104 68 112 50 112 C40 112 32 109 26 103" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="62" cy="50" r="28" fill="#FFFFFF"/>
+    <path d="M54 77 Q70 78 70 90 L70 74 Z" fill="#FFFFFF"/>
+    <path d="M40 38 L8 49 Q5 51 8 53 L40 62 Z" fill="#FF9538"/>
+    <path d="M68 55 Q84 66 72 86" fill="none" stroke="#383838" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="58" cy="44" r="15" fill="#d6ecff" fill-opacity="0.6" stroke="#383838" stroke-width="1.6"/>
+    <circle cx="58" cy="44" r="13.2" fill="none" stroke="#6FC2FF" stroke-width="3.2"/>
+    <circle cx="58" cy="44" r="6" fill="#383838"/>
+    <circle cx="56" cy="42" r="2" fill="#FFFFFF"/>
+  </g>
+  <text x="101" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#8a8496">giz a gander at your data</text>
+</svg>

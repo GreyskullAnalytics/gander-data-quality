@@ -1,0 +1,21 @@
+name: gander_model
+version: "1.0.0"
+config-version: 2
+profile: gander
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  gander_model:
+    +persist_docs: {relation: true, columns: true}
+    dim:
+      +schema: dim
+      +materialized: table
+    fact:
+      +schema: fact
+      +materialized: table
+    report:
+      +schema: report
+      +materialized: view

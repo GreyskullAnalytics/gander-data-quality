@@ -1,0 +1,410 @@
+version: 2
+models:
+- name: dim_column
+  description: One column of a table that Gander has profiled or tested, with its table, schema and database folded in. Each table also has a '(Table)' member that table-level results point at. -1 is Unknown.
+  columns:
+  - name: ColumnKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key. Stable between runs.
+  - name: ColumnName
+    description: Column name, or '(Table)' for the member that stands for the whole table.
+  - name: DataType
+    description: Database data type from the latest profile. Unknown if never profiled.
+  - name: FunctionalDataType
+    description: Gander's detected meaning of the column, such as ID, Email or Measurement, from the latest profile.
+  - name: IsPii
+    description: True when screening flagged the column as personal data. Sample values of these columns are never stored in the facts.
+  - name: IsCriticalDataElement
+    description: True when the column is listed in core.critical_data_elements, the columns you have said matter most. Filter on it to score only those columns.
+  - name: TableName
+    description: Table the column belongs to, or '(Schema)' for results that are about a whole schema, such as Schema_Drift.
+  - name: FunctionalTableType
+    description: Gander's detected table type, such as transaction or reference data.
+  - name: SchemaName
+    description: Schema the table belongs to.
+  - name: DatabaseName
+    description: Database the table belongs to.
+  - name: Environment
+    description: Environment label of the table group, such as Dev or Prod. Unknown when none is set.
+  - name: TableGroupId
+    description: The table group (the set of databases scanned together) that profiled the column.
+- name: dim_run
+  description: One profiling run or one test run. -1 is Unknown.
+  columns:
+  - name: RunKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key. Stable between runs.
+  - name: RunId
+    description: The run id used in the working tables (core).
+  - name: RunType
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - Profiling
+          - Testing
+          - Unknown
+    description: Profiling or Testing.
+  - name: StartedAt
+    description: When the run started.
+  - name: EndedAt
+    description: When the run finished.
+  - name: Status
+    description: Run status as recorded by the engine.
+  - name: IsLatest
+    description: True for the newest run of its type for the same table group (profiling) or suite (testing).
+- name: dim_issue_type
+  description: 'One kind of issue: a profiling anomaly type or a test type. The quality dimension and the impact dimension live here and nowhere else. -1 is Unknown.'
+  columns:
+  - name: IssueTypeKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key. Stable between runs.
+  - name: IssueTypeId
+    data_tests:
+    - unique
+    - not_null
+    description: Anomaly id or test type name, the business key.
+  - name: IssueTypeName
+    description: Readable name of the anomaly or test type.
+  - name: Description
+    description: What the check looks for.
+  - name: IssueLikelihood
+    description: How likely a profiling anomaly is to be a real problem (Definite, Likely, Possible, Potential PII). Not applicable for tests.
+  - name: QualityDimensionName
+    description: Quality dimension the issue counts against, such as Completeness, Validity or Uniqueness.
+  - name: ImpactDimensionName
+    description: What the issue affects, such as Usability, Conformance or Regularity.
+- name: dim_test
+  description: One test definition. -1 is Unknown (the test no longer exists). -2 is Not applicable, used by profiling issues, which have no test.
+  columns:
+  - name: TestKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key. Stable between runs.
+  - name: TestDefinitionId
+    description: Id of the test definition in core, the business key.
+  - name: TestType
+    description: Test type, for example Required or Volume_Trend.
+  - name: SuiteName
+    description: Test suite the definition belongs to.
+  - name: Severity
+    description: 'Fail or Warning: what a failure of this test is recorded as.'
+  - name: ThresholdValue
+    description: The limit the test compares with, as text.
+- name: dim_result_status
+  description: 'The outcome of a test result: Passed, Failed, Warning, Error, Skipped, Log or Unknown.'
+  columns:
+  - name: ResultStatusKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key.
+  - name: ResultStatusName
+    description: Outcome name.
+- name: dim_date
+  description: One row per calendar day, from the first year to the last year of any date in the data.
+  columns:
+  - name: Date
+    data_tests:
+    - unique
+    - not_null
+    description: The date.
+  - name: Year
+    description: Calendar year.
+  - name: Quarter
+    description: Qtr 1 to Qtr 4.
+  - name: Month
+    description: Month name.
+  - name: MonthNumber
+    description: Month number, 1 to 12.
+  - name: YearMonth
+    description: Year and month as YYYY-MM, which sorts correctly.
+  - name: Day
+    description: Day of the month.
+  - name: DayOfYear
+    description: Day of the year, 1 to 366.
+  - name: DayName
+    description: Weekday name.
+  - name: DaysInMonth
+    description: Number of days in the month.
+  - name: IsMonthStart
+    description: True on the first day of the month.
+  - name: IsMonthEnd
+    description: True on the last day of the month.
+  - name: IsLeapYear
+    description: True in a leap year.
+- name: dim_time
+  description: One row per minute of the day.
+  columns:
+  - name: Time
+    data_tests:
+    - unique
+    - not_null
+    description: Time of day to the minute.
+  - name: Hour
+    description: Hour, 0 to 23.
+  - name: Minute
+    description: Minute, 0 to 59.
+  - name: Hour12
+    description: Hour on a 12 hour clock, 1 to 12.
+  - name: AmPm
+    description: AM or PM.
+  - name: HourMinute
+    description: Time as HH:MM text.
+  - name: MinuteOfDay
+    description: Minutes since midnight, 0 to 1439.
+- name: fact_column_profile
+  description: 'One row per column per profiling run, plus a ''(Table)'' row per table: what profiling measured. The record count is the denominator of every score. Min, max and frequent values are left
+    empty for PII columns.'
+  columns:
+  - name: ColumnProfileKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key of the fact row.
+  - name: ColumnKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_column')
+          field: ColumnKey
+    description: The profiled column.
+  - name: RunKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_run')
+          field: RunKey
+    description: The profiling run.
+  - name: ProfiledDate
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: Date
+    description: Date of the profile.
+  - name: ProfiledTime
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: Time
+    description: Time of the profile, to the minute.
+  - name: RecordCount
+    description: Rows in the table when profiled.
+  - name: ValueCount
+    description: Rows with a value in the column.
+  - name: NullValueCount
+    description: Rows where the column is null.
+  - name: DistinctValueCount
+    description: Distinct values in the column.
+  - name: AvgLength
+    description: Average text length of the values.
+  - name: MinValue
+    description: Smallest value. Empty for PII columns.
+  - name: MaxValue
+    description: Largest value. Empty for PII columns.
+  - name: FrequentValues
+    description: The most frequent values, cut to 300 characters. Empty for PII columns.
+- name: fact_issue
+  description: 'One row per issue per run: an anomaly found by profiling or a test that failed. Prevalence is the base measure, and the number of affected records is RecordCount multiplied by Prevalence.'
+  columns:
+  - name: IssueKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key of the fact row.
+  - name: ColumnKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_column')
+          field: ColumnKey
+    description: The column the issue is on.
+  - name: RunKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_run')
+          field: RunKey
+    description: The profiling or test run that found it.
+  - name: IssueTypeKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_issue_type')
+          field: IssueTypeKey
+    description: What kind of issue it is.
+  - name: TestKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_test')
+          field: TestKey
+    description: The failed test, or -2 (Not applicable) for a profiling issue.
+  - name: FlaggedDate
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: Date
+    description: Date of the run.
+  - name: FlaggedTime
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: Time
+    description: Time of the run, to the minute.
+  - name: RecordCount
+    description: Records in scope when the issue was found.
+  - name: Prevalence
+    data_tests:
+    - not_null
+    description: Share of records affected, from 0 to 1.
+  - name: Detail
+    description: Anomaly detail text. Empty for test issues and for PII columns.
+- name: fact_test_result
+  description: One row per test per test run, passed or not.
+  columns:
+  - name: TestResultKey
+    data_tests:
+    - unique
+    - not_null
+    description: Surrogate key of the fact row.
+  - name: ColumnKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_column')
+          field: ColumnKey
+    description: The column tested, or the table's '(Table)' member.
+  - name: RunKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_run')
+          field: RunKey
+    description: The test run.
+  - name: TestKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_test')
+          field: TestKey
+    description: The test definition.
+  - name: IssueTypeKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_issue_type')
+          field: IssueTypeKey
+    description: The test type as an issue type, which carries its quality dimension.
+  - name: ResultStatusKey
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_result_status')
+          field: ResultStatusKey
+    description: Outcome of the test.
+  - name: TestedDate
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: Date
+    description: Date the test ran.
+  - name: TestedTime
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_time')
+          field: Time
+    description: Time the test ran, to the minute.
+  - name: ResultMeasure
+    description: The number the test measured, when it is numeric.
+  - name: ResultMessage
+    description: Explanation of the result.
+  - name: MeasureSql
+    description: The query that measured it.
+- name: report_column_score
+  description: 'Scores, derived and never stored: one row per run, column and quality dimension (including All). A column''s good share in a dimension is the product of (1 - Prevalence) over its issues,
+    or 1 with none.'
+  columns:
+  - name: RunType
+    description: Profiling or Testing.
+  - name: RunKey
+    description: The run being scored.
+  - name: ColumnKey
+    description: The column being scored.
+  - name: QualityDimensionName
+    description: The quality dimension, or All for every dimension together.
+  - name: RecordCount
+    description: Records in scope, from the column's latest profile.
+  - name: GoodShare
+    description: Share of records free of issues in this dimension, from 0 to 1.
+  - name: AffectedRecordCount
+    description: RecordCount multiplied by (1 - GoodShare).
+  - name: IssueCount
+    description: Issues found in this dimension.
+- name: report_issue
+  description: fact.issue without dismissed profiling issues. Same columns.
+  columns:
+  - name: IssueKey
+    description: The issue, as in fact.issue.
+- name: report_dismissed_issue
+  description: Profiling issues the owner has marked as expected.
+  columns:
+  - name: DatabaseName
+    description: Database.
+  - name: SchemaName
+    description: Schema.
+  - name: TableName
+    description: Table.
+  - name: ColumnName
+    description: Column.
+  - name: IssueTypeId
+    description: Anomaly type.
+  - name: IssueTypeName
+    description: Its name.
+  - name: Reason
+    description: Why it was dismissed.
+  - name: DismissedAt
+    description: When.
+- name: report_table_tag
+  description: Business domain and owner of a table, set by hand.
+  columns:
+  - name: DatabaseName
+    description: Database.
+  - name: SchemaName
+    description: Schema.
+  - name: TableName
+    description: Table.
+  - name: BusinessDomain
+    description: Business domain.
+  - name: Owner
+    description: Owner.

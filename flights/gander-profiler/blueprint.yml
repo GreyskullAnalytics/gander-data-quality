@@ -1,0 +1,19 @@
+schemaVersion: 1
+name: gander-profiler
+title: Gander profiler
+description: Profiles every table in the configured table groups.
+
+resources:
+  flights:
+    engine:
+      name: gander-profiler
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 3600
+      config:
+        TABLE_GROUP_ID: "my_table_group"
+        GANDER_DB: "gander"
+      targets:
+        preview:
+          name: "gander-profiler:${target.branch} (Preview)"
+          scheduleCron: ""

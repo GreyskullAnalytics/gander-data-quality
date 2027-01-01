@@ -1,0 +1,19 @@
+schemaVersion: 1
+name: gander-anomaly
+title: Gander anomaly engine
+description: Classifies columns and screens profile results for hygiene anomalies.
+
+resources:
+  flights:
+    engine:
+      name: gander-anomaly
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 3600
+      config:
+        TABLE_GROUP_ID: "my_table_group"
+        GANDER_DB: "gander"
+      targets:
+        preview:
+          name: "gander-anomaly:${target.branch} (Preview)"
+          scheduleCron: ""

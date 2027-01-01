@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 222" width="1000" height="222" role="img" aria-label="Gander pipeline: discover, profile, anomaly, testgen, run, score, model. The reprofile runs profile to model; the daily run does run, score and model.">
+<rect width="1000" height="222" fill="#F4EFEA"/>
+<rect x="12" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="12" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="74.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">DISCOVER</text>
+<text x="74.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">what to</text>
+<text x="74.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">scan</text>
+<path d="M139 66.0 H149 M145 62.0 L150 66.0 L145 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="154" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="154" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="216.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">PROFILE</text>
+<text x="216.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">what is</text>
+<text x="216.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">there</text>
+<path d="M281 66.0 H291 M287 62.0 L292 66.0 L287 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="296" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="296" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="358.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">ANOMALY</text>
+<text x="358.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">what looks</text>
+<text x="358.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">off</text>
+<path d="M423 66.0 H433 M429 62.0 L434 66.0 L429 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="438" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="438" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="500.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">TESTGEN</text>
+<text x="500.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">what to</text>
+<text x="500.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">check</text>
+<path d="M565 66.0 H575 M571 62.0 L576 66.0 L571 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="580" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="580" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="642.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">RUN</text>
+<text x="642.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">does it</text>
+<text x="642.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">pass</text>
+<path d="M707 66.0 H717 M713 62.0 L718 66.0 L713 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="722" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="722" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="784.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">SCORE</text>
+<text x="784.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">how good</text>
+<text x="784.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">is it</text>
+<path d="M849 66.0 H859 M855 62.0 L860 66.0 L855 70.0" fill="none" stroke="#383838" stroke-width="2"/>
+<rect x="864" y="20" width="124" height="92" fill="#F4EFEA" stroke="#383838" stroke-width="2"/>
+<rect x="864" y="20" width="124" height="7" fill="#a89bf7" stroke="#383838" stroke-width="2"/>
+<text x="926.0" y="56" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#383838">MODEL</text>
+<text x="926.0" y="79" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">ready to</text>
+<text x="926.0" y="96" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6a65">report</text>
+<path d="M580 127 V136 H988 V127" fill="none" stroke="#FF9538" stroke-width="3"/>
+<text x="784.0" y="157" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#383838">gander-run · daily</text>
+<path d="M154 175 V184 H988 V175" fill="none" stroke="#a89bf7" stroke-width="3"/>
+<text x="571.0" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#383838">gander-reprofile · weekly</text>
+</svg>

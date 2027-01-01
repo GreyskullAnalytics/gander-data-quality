@@ -1,0 +1,23 @@
+schemaVersion: 1
+name: gander-testgen
+title: Gander test generator
+description: Generates test definitions from the latest profile results.
+
+resources:
+  flights:
+    engine:
+      name: gander-testgen
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 3600
+      config:
+        SUITE_ID: "my_table_group_auto"
+        GENERATION_SET: "Standard"
+        MONITORS: "true"
+        FRESHNESS_MAX_AGE_HOURS: "72"
+        GANDER_DB: "gander"
+        TABLE_GROUP_ID: "my_table_group"
+      targets:
+        preview:
+          name: "gander-testgen:${target.branch} (Preview)"
+          scheduleCron: ""

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Gander logo: a lowercase g whose bowl is a goose head with a monocle">
+  <rect width="128" height="128" rx="26" fill="#a89bf7"/>
+  <g transform="translate(23.2 2.1) scale(0.86)">
+    <path d="M80 50 L80 86 C80 104 68 112 50 112 C40 112 32 109 26 103" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="62" cy="50" r="28" fill="#FFFFFF"/>
+    <path d="M54 77 Q70 78 70 90 L70 74 Z" fill="#FFFFFF"/>
+    <path d="M40 38 L8 49 Q5 51 8 53 L40 62 Z" fill="#FF9538"/>
+    <path d="M68 55 Q84 66 72 86" fill="none" stroke="#383838" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="58" cy="44" r="15" fill="#d6ecff" fill-opacity="0.6" stroke="#383838" stroke-width="1.6"/>
+    <circle cx="58" cy="44" r="13.2" fill="none" stroke="#6FC2FF" stroke-width="3.2"/>
+    <circle cx="58" cy="44" r="6" fill="#383838"/>
+    <circle cx="56" cy="42" r="2" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+# Deploys Gander to MotherDuck as a service account on every push to main. Setup: docs/01-getting-started.md.
+# Needs a committed gander.yml (without one it does nothing) and a MOTHERDUCK_TOKEN secret.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_pipeline:
+        description: Also run the whole pipeline once (for the first time)
+        type: boolean
+        default: false
+      test_alert:
+        description: Post a test message to the alert channels
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: gander-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nothing to deploy
+        if: hashFiles('gander.yml') == ''
+        run: echo "::notice::No gander.yml committed, so nothing was deployed."
+      - uses: actions/setup-python@v5
+        if: hashFiles('gander.yml') != ''
+        with:
+          python-version: "3.12"
+      - name: Deploy
+        if: hashFiles('gander.yml') != ''
+        run: |
+          if [ -z "$MOTHERDUCK_TOKEN" ]; then echo "::error::Add the service account's token as the secret MOTHERDUCK_TOKEN."; exit 1; fi
+          pip install duckdb==2.0.1 pyyaml==6.0.2
+          python setup/gander.py deploy
+      - name: Run the pipeline
+        if: hashFiles('gander.yml') != '' && inputs.run_pipeline
+        run: python setup/gander.py run
+      - name: Test the alerts
+        if: hashFiles('gander.yml') != '' && inputs.test_alert
+        run: python setup/gander.py run --test-alert

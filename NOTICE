@@ -1,0 +1,20 @@
+Gander
+Copyright (c) Greyskull Analytics. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Gander is a reimagining of DataKitchen TestGen (https://github.com/DataKitchen/dataops-testgen),
+which is licensed under the Apache License, Version 2.0 (see LICENSE-TESTGEN).
+
+The metadata loader reads TestGen's test, anomaly and scoring definitions and translates their SQL once, when it loads them, from
+PostgreSQL to DuckDB. Those definitions are copyright DataKitchen, Inc. Gander's engine code is new
+and was modified or written for MotherDuck. This is not an official DataKitchen product and is not
+endorsed by DataKitchen.
+
+---
+
+The following notice is carried over from DataKitchen DataOps TestGen (Apache License, Version 2.0):
+
+DataKitchen DataOps TestGen
+Copyright 2024 DataKitchen, Inc.
+
+This product includes software developed at
+DataKitchen, Inc. (https://datakitchen.io/).

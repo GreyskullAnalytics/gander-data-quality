@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+*.duckdb
+*.duckdb.wal
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# your own Gander configuration (to deploy from CI, commit it in your private copy with `git add -f gander.yml`)
+gander.yml

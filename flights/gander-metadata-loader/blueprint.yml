@@ -1,0 +1,20 @@
+schemaVersion: 1
+name: gander-metadata-loader
+title: Gander metadata loader
+description: Loads the TestGen test and anomaly templates into the meta schema. Run once after setup.
+
+resources:
+  flights:
+    engine:
+      name: gander-metadata-loader
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 600
+      config:
+        GANDER_DB: "gander"
+        # TestGen commit the translation tests pass against. A branch or tag name also works; empty means the default branch.
+        SOURCE_REF: "6de7b3ed9ed0698ff32a0fec2a587269a30807fb"
+      targets:
+        preview:
+          name: "gander-metadata-loader:${target.branch} (Preview)"
+          scheduleCron: ""

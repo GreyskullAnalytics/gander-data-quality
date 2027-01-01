@@ -1,0 +1,21 @@
+schemaVersion: 1
+name: gander-discover
+title: Gander discovery
+description: Finds the databases to scan (all, include list or exclude list) and creates a table group for each.
+
+resources:
+  flights:
+    engine:
+      name: gander-discover
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 900
+      config:
+        GANDER_DB: "gander"
+        DISCOVER_MODE: "include"
+        DATABASES: "sales_*"
+        DRY_RUN: "true"
+      targets:
+        preview:
+          name: "gander-discover:${target.branch} (Preview)"
+          scheduleCron: ""

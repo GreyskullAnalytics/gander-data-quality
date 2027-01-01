@@ -1,0 +1,18 @@
+schemaVersion: 1
+name: "gander-model-guide"
+title: "Gander: the dimensional model"
+description: "Guide to the Gander star schema (fact.column_profile, fact.issue, fact.test_result and their dim.* dimensions)."
+
+resources:
+  guides:
+    guide:
+      title: "Gander: the dimensional model"
+      topic: "gander/model"
+      description: "Read before answering questions about data quality scores, issues, tests or profiling results from the Gander database."
+      source: guide.md
+      access: organization
+      deploy: true
+      targets:
+        preview:
+          title: "Gander: the dimensional model:${target.branch} (Preview)"
+          topic: "gander/model-${target.branch_slug}"

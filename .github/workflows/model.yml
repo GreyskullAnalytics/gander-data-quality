@@ -1,0 +1,44 @@
+name: model
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r flights/gander-model/src/requirements.txt
+      - run: python flights/gander-model/build_flight.py --check
+      - run: python flights/gander-model/tests/run_tests.py
+      - run: python setup/test_gander.py
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make validate
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb==2.0.1 pyyaml==6.0.2
+      # TestGen pinned so an upstream change cannot break CI; bump it deliberately.
+      - run: |
+          git init -q testgen && cd testgen
+          git fetch -q --depth 1 https://github.com/DataKitchen/dataops-testgen.git 6de7b3ed9ed0698ff32a0fec2a587269a30807fb
+          git checkout -q FETCH_HEAD
+      - run: python flights/gander-metadata-loader/tests/run_tests.py
+        env:
+          TESTGEN_DIR: ${{ github.workspace }}/testgen/testgen/template
+      - run: python flights/gander-runner/tests/run_tests.py
+        env:
+          TESTGEN_DIR: ${{ github.workspace }}/testgen/testgen/template

@@ -1,0 +1,19 @@
+schemaVersion: 1
+name: gander-score
+title: Gander scoring
+description: Scores table groups from anomalies and test failures, with history.
+
+resources:
+  flights:
+    engine:
+      name: gander-score
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 3600
+      config:
+        TABLE_GROUP_ID: "my_table_group"
+        GANDER_DB: "gander"
+      targets:
+        preview:
+          name: "gander-score:${target.branch} (Preview)"
+          scheduleCron: ""

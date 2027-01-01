@@ -1,0 +1,19 @@
+schemaVersion: 1
+name: gander-runner
+title: Gander test runner
+description: Runs the active tests of the configured suites.
+
+resources:
+  flights:
+    engine:
+      name: gander-runner
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 900
+      config:
+        SUITE_ID: "my_table_group_auto"
+        GANDER_DB: "gander"
+      targets:
+        preview:
+          name: "gander-runner:${target.branch} (Preview)"
+          scheduleCron: ""

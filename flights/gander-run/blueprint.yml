@@ -1,0 +1,24 @@
+schemaVersion: 1
+name: gander-run
+title: Gander run
+description: Runs the Gander stages (discover, profile, anomaly, testgen, run, score) in order for every table group.
+
+resources:
+  flights:
+    engine:
+      name: gander-run
+      source: src/flight.py
+      requirements: src/requirements.txt
+      maxRuntimeSec: 3600
+      config:
+        GANDER_DB: "gander"
+        STAGES: "profile,anomaly,testgen,run,score,model"
+        TABLE_GROUP_ID: ""
+        DRY_RUN: "false"
+        SKIP_ON_CRON: ""
+        ALERTS: ""
+        ALERT_TEST: "false"
+      targets:
+        preview:
+          name: "gander-run:${target.branch} (Preview)"
+          scheduleCron: ""

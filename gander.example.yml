@@ -1,0 +1,19 @@
+# Copy to gander.yml (or let `python setup/gander.py init` write it for you), then run `deploy`.
+database: gander              # where Gander keeps its results
+
+scan:                         # which databases to profile and test
+  mode: include               # all | include | exclude
+  databases: [sales_*]        # names or patterns; * and ? work
+
+sources:                      # databases shared with you, which need their share URL to attach
+  # sales_raw: md:_share/sales_raw/00000000-0000-0000-0000-000000000000
+
+schedule:                     # five field cron in UTC. Empty = on demand only
+  daily: "15 6 * * *"         # run the tests and score (gander-run)
+  reprofile: "30 4 * * 1"     # re-profile, refresh generated tests, then test and score (gander-reprofile): Mondays here
+testgen_ref: 6de7b3ed9ed0698ff32a0fec2a587269a30807fb   # TestGen commit the translation tests pass against
+dive: true                    # publish the scores Dive
+guide: true                   # publish the dimensional model guide
+guide_access: user            # user = private to you (plus share_with), organization = visible to your organisation
+alerts:                       # slack, teams or [slack, teams]: told about newly failing tests and failed runs (docs/20-alerts.md)
+share_with:                   # who else can see the results: a role name, organization, or none to withdraw. Empty = not shared
